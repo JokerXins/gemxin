@@ -1,0 +1,97 @@
+<!DOCTYPE HTML>
+<!--
+	gemxin.com — 阿鑫个人主页
+	Based on Aerial by HTML5 UP (html5up.net | @ajlkn)
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="zh-CN">
+<head>
+	<title>阿鑫 · 每天都是最好的自己</title>
+	<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://weibo.com">
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="description" content="每天都是最好的自己">
+	<meta name="keywords" content="阿鑫,gemxin,gemxin.com,阿鑫主页">
+	<meta name="robots" content="index,follow">
+	<meta name="theme-color" content="#2a7ea9">
+	<link rel="icon" href="favicon.ico">
+	<!-- 字体：preconnect + link 引入，避免 CSS @import 串行阻塞渲染 -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;900&display=swap">
+	<link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
+	<link rel="preload" as="font" type="font/woff2" href="assets/webfonts/fa-brands-400.woff2" crossorigin>
+	<link rel="preload" as="font" type="font/woff2" href="assets/webfonts/fa-solid-900.woff2" crossorigin>
+	<link rel="stylesheet" href="assets/css/main.css">
+	<noscript><link rel="stylesheet" href="assets/css/noscript.css"></noscript>
+</head>
+<body class="is-preload">
+	<div id="wrapper">
+		<div id="overlay" aria-hidden="true"></div>
+		<div id="main">
+
+			<header id="header">
+				<h1>阿鑫</h1>
+				<p><span class="dot" aria-hidden="true">&bull;</span>&nbsp;&nbsp;每天都是最好的自己&nbsp;&nbsp;<span class="dot" aria-hidden="true">&bull;</span></p>
+				<nav aria-label="联系方式">
+					<ul>
+						<li><button type="button" data-modal="myModal2" class="icon brands fa-weixin"
+								title="关注我的公众号" aria-label="关注我的公众号" aria-haspopup="dialog"><span class="label">公众号</span></button></li>
+						<li><a href="https://weibo.com/dxccc" target="_blank" rel="nofollow noopener" class="icon brands fa-weibo"
+								title="关注我的微博" aria-label="关注我的微博"><span class="label">微博</span></a></li>
+						<li><button type="button" data-modal="myModal3" class="icon solid fa-envelope"
+								title="给我发邮件" aria-label="给我发邮件" aria-haspopup="dialog"><span class="label">邮箱</span></button></li>
+					</ul>
+				</nav>
+			</header>
+
+			<!-- 公众号二维码弹窗 -->
+			<div id="myModal2" class="modal" role="dialog" aria-modal="true" aria-label="公众号二维码" hidden>
+				<div class="modal-box">
+					<button type="button" class="close" data-close aria-label="关闭">&times;</button>
+					<p class="mt">Scan &middot; WeChat</p>
+					<img class="modal-content" src="image/WeChat20260623.png" alt="阿鑫的公众号二维码" loading="lazy" decoding="async">
+					<p class="mhint">扫码关注我的公众号，新内容第一时间推送</p>
+				</div>
+			</div>
+
+			<!-- 邮箱弹窗（一键复制） -->
+			<div id="myModal3" class="modal" role="dialog" aria-modal="true" aria-label="邮箱地址" hidden>
+				<div class="modal-box">
+					<button type="button" class="close" data-close aria-label="关闭">&times;</button>
+					<p class="mt">Mail &middot; Copy</p>
+					<p class="mail-addr">hi@gemxin.com</p>
+					<button type="button" class="mail-copy" data-copy="hi@gemxin.com">
+						<span class="mail-copy-label" role="status" aria-live="polite">复制邮箱地址</span>
+					</button>
+					<p class="mhint">若没有默认邮件应用，复制邮箱地址后到任意邮箱网页端粘贴即可</p>
+					<p class="mail-alt"><a href="mailto:hi@gemxin.com">已配置邮件应用？点这里直接打开 &rarr;</a></p>
+				</div>
+			</div>
+
+			<footer id="footer">
+				<span class="copyright">&copy; 2021 &mdash; 2026 &nbsp;阿鑫 &middot; AXIN</span>
+			</footer>
+
+		</div>
+	</div>
+
+	<!-- 页面交互：入场动画、弹窗、复制、移动端手势 -->
+	<script src="assets/js/main.js"></script>
+	<script>
+	/*
+		首屏看门狗：body 上的 .is-preload 会隐藏首屏元素，等待 main.js 移除。
+		若 main.js 加载失败或被拦截，页面会长时间停在「背景在、内容不出现」的空态。
+		这里兜底：2.5s 后无论如何都解除，保证最坏情况也能看到内容。
+		（采用「不显示任何 loading 文案」的方案：正常情况用户只会看到原有入场动画。）
+	*/
+	window.setTimeout(function () {
+		document.body.classList.remove('is-preload');
+	}, 2500);
+	</script>
+	<!-- 反调试（可选，删掉下面两行即可移除） -->
+	<script src="assets/js/vendor/disable-devtool.min.js" defer></script>
+	<script src="assets/js/anti-debug.js" defer></script>
+</body>
+</html>
