@@ -25,7 +25,7 @@ jobs:
       - name: Stage only public files
         run: |
           mkdir -p dist
-          cp index.html favicon.ico robots.txt sitemap.xml CNAME dist/ 2>/dev/null || true
+          cp index.html 404.html favicon.ico robots.txt sitemap.xml CNAME dist/ 2>/dev/null || true
           cp -r image dist/ 2>/dev/null || true
           mkdir -p dist/assets
           cp -r assets/css assets/js assets/webfonts assets/fonts dist/assets/ 2>/dev/null || true
