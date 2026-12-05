@@ -6,6 +6,7 @@
 	设计调性：蓝天 + 纯白文字，清爽开阔、克制精致
 
 	阅读顺序：
+	  0. Fonts              本地字体（Source Sans Pro，@font-face）
 	  1. Reset / Basic        基础复位与排版
 	  2. Accessibility        焦点环、降低动效
 	  3. Icon / Preload       字体图标、首屏防闪烁
@@ -16,8 +17,47 @@
 
 	约定：现代浏览器(Chrome 88+ / Safari 15.4+ / Firefox 89+)，
 	      已移除 -moz-* 与无必要的 -webkit-* 前缀；backdrop-filter 保留双写。
-	      Google Fonts 由 index.html 的 <link> 引入，避免 @import 串行阻塞渲染。
+	      Source Sans Pro 由 assets/fonts/ 本地加载（@font-face），不走 Google Fonts。
 */
+
+/* ═══════════════════════════════  0. Fonts  ═══════════════════════════════ */
+
+/* Source Sans Pro：本地 woff2（latin 子集），不走 Google Fonts。 */
+@font-face {
+	font-family: 'Source Sans Pro';
+	font-style: normal;
+	font-weight: 300;
+	font-display: swap;
+	src: url('../fonts/6xKydSBYKcSV-LCoeQqfX1RYOo3ik4zwlxdu.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Source Sans Pro';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('../fonts/6xK3dSBYKcSV-LCoeQqfX1RYOo3qOK7l.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Source Sans Pro';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('../fonts/6xKydSBYKcSV-LCoeQqfX1RYOo3i54rwlxdu.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Source Sans Pro';
+	font-style: normal;
+	font-weight: 900;
+	font-display: swap;
+	src: url('../fonts/6xKydSBYKcSV-LCoeQqfX1RYOo3iu4nwlxdu.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 /* ═══════════════════════════════  1. Reset  ═══════════════════════════════ */
 
