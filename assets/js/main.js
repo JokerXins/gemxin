@@ -24,7 +24,7 @@
 	const SCROLL_LOCKED = 'hidden';
 
 	/* 邮箱地址：用户名和域名分开写，运行时再拼，源码里不出现完整地址 */
-	const MAIL_USER = 'me';
+	const MAIL_USER = 'hi';
 	const MAIL_DOMAIN = 'gemxin.com';
 	const MAIL_ADDR = MAIL_USER + '@' + MAIL_DOMAIN;
 
