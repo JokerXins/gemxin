@@ -25,7 +25,8 @@ CNAME               自定义域名
 README.md           本文件
 LICENSE.txt         模板许可协议
 assets/css/         样式（main.css 为本站定制样式）
-assets/js/          交互脚本（main.js）
+assets/js/          交互脚本（main.js 为本站交互，anti-debug.js 为可选反调试）
+assets/js/vendor/   本地化的第三方库（disable-devtool 固定版本，不走 CDN）
 assets/webfonts/    Font Awesome 5 字体
 assets/fonts/       模板自带字体
 image/              页面用图（公众号二维码等）
