@@ -9,7 +9,7 @@
 	  0. Fonts              本地字体（Source Sans Pro，@font-face）
 	  1. Reset / Basic        基础复位与排版
 	  2. Accessibility        焦点环、降低动效
-	  3. Icon / Preload       字体图标、首屏防闪烁
+	  3. Icon / Preload       内联 SVG 图标、首屏防闪烁
 	  4. Layout               wrapper / overlay / main / header / footer
 	  5. Modal                弹窗骨架 + 公众号二维码弹窗
 	  6. Modal (mail)         邮箱弹窗与一键复制按钮
@@ -162,22 +162,15 @@ a:hover { border-color: transparent; }
 	position: relative;
 }
 
-.icon:before {
-	-moz-osx-font-smoothing: grayscale;
-	-webkit-font-smoothing: antialiased;
-	display: inline-block;
-	font-style: normal;
-	font-variant: normal;
-	text-rendering: auto;
-	line-height: 1;
-	text-transform: none !important;
-	font-family: 'Font Awesome 5 Free';
-	font-weight: 400;
-}
-
 .icon > .label { display: none; }
-.icon.solid:before { font-weight: 900; }
-.icon.brands:before { font-family: 'Font Awesome 5 Brands'; }
+
+/* 内联 SVG 图标：跟随文字颜色 */
+.icon svg {
+	display: block;
+	width: auto;
+	height: 1.5em;
+	fill: currentColor;
+}
 
 /* Preload 防闪烁：JS 就绪后移除 body.is-preload（见 assets/js/main.js），
    元素随即按各自动画出现；无 JS 时由 noscript.css 强制显示。 */
@@ -329,9 +322,22 @@ a:hover { border-color: transparent; }
 		#header nav button {
 			-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 			-webkit-touch-callout: none;
-			border: 0;
-			display: inline-block;
+			transition: all 0.24s ease-in-out;
+			-webkit-backdrop-filter: blur(2px);
+			backdrop-filter: blur(2px);
+			border-radius: 100%;
+			border: solid 1px rgba(255, 255, 255, 0.72);
+			background-color: rgba(255, 255, 255, 0.06);
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.75em;
+			height: 2.5em;
+			width: 2.5em;
+			position: relative;
+			top: 0;
 			cursor: pointer;
+			box-shadow: 0 6px 20px -10px rgba(16, 52, 74, 0.55);
 		}
 
 		/* button 复位成与 a 一致的外观 */
@@ -343,27 +349,8 @@ a:hover { border-color: transparent; }
 			padding: 0;
 		}
 
-			#header nav a:before,
-			#header nav button:before {
-				transition: all 0.24s ease-in-out;
-				-webkit-backdrop-filter: blur(2px);
-				backdrop-filter: blur(2px);
-				border-radius: 100%;
-				border: solid 1px rgba(255, 255, 255, 0.72);
-				background-color: rgba(255, 255, 255, 0.06);
-				display: block;
-				font-size: 1.75em;
-				height: 2.5em;
-				line-height: 2.5em;
-				position: relative;
-				text-align: center;
-				top: 0;
-				width: 2.5em;
-				box-shadow: 0 6px 20px -10px rgba(16, 52, 74, 0.55);
-			}
-
-			#header nav a:hover:before,
-			#header nav button:hover:before {
+			#header nav a:hover,
+			#header nav button:hover {
 				background-color: rgba(255, 255, 255, 0.22);
 				border-color: #fff;
 				color: #fff;
@@ -371,14 +358,13 @@ a:hover { border-color: transparent; }
 				box-shadow: 0 12px 26px -10px rgba(16, 52, 74, 0.7);
 			}
 
-			#header nav a:active:before,
-			#header nav button:active:before {
+			#header nav a:active,
+			#header nav button:active {
 				background-color: rgba(255, 255, 255, 0.35);
 				color: #fff;
 				transform: translateY(0);
 			}
 
-			/* 图标由 :before 呈现，文字标签仅供读屏 */
 			#header nav a span,
 			#header nav button span { display: none; }
 
@@ -641,10 +627,10 @@ a:hover { border-color: transparent; }
 		line-height: 5.0em;
 		width: 4.6em;
 	}
-	/* 圆形图标是 1.75em 的 :before，比 li 的 4.6em 外框还宽 —— 相邻圆几乎贴在一起
+	/* 圆形按钮是 1.75em 字级、2.5em 直径，比 li 的 4.6em 外框还宽 —— 相邻圆几乎贴在一起
 	   （实测仅 3px）。窄屏收一档字级，让圆回到外框之内并拉开间距。 */
-	#header nav a:before,
-	#header nav button:before { font-size: 1.5em; }
+	#header nav a,
+	#header nav button { font-size: 1.5em; }
 
 	#footer .copyright { font-size: 0.6em; }
 }
@@ -657,6 +643,6 @@ a:hover { border-color: transparent; }
 		line-height: 4.6em;
 	}
 	/* 同上一档：4.2em 外框对应 1.35em 圆形，相邻圆之间留出约 12px 间隔 */
-	#header nav a:before,
-	#header nav button:before { font-size: 1.35em; }
+	#header nav a,
+	#header nav button { font-size: 1.35em; }
 }
