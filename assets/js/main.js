@@ -6,6 +6,7 @@
 	  2. 弹窗：打开 / 关闭 / 遮罩关闭 / Esc 关闭 / Tab 焦点锁定 / 焦点归还
 	  3. 复制：Clipboard API 优先，失败降级 execCommand
 	  4. 移动端：阻止整页回弹，放行弹窗内滚动
+	  5. 邮箱：地址由 JS 拼接填进弹窗，不写在 HTML 源码里，防简单爬虫直接扫到
 
 	约定：弹窗用 hidden 属性 + .is-open 类双重控制可见性（见 main.css）；
 	      所有事件走委托，不依赖具体节点顺序。
@@ -21,6 +22,11 @@
 	const COPY_DONE_MS = 2000;
 	const COPY_FAIL_MS = 3200;
 	const SCROLL_LOCKED = 'hidden';
+
+	/* 邮箱地址：用户名和域名分开写，运行时再拼，源码里不出现完整地址 */
+	const MAIL_USER = 'me';
+	const MAIL_DOMAIN = 'gemxin.com';
+	const MAIL_ADDR = MAIL_USER + '@' + MAIL_DOMAIN;
 
 	/* 全局状态：同一时刻至多一个弹窗处于打开态 */
 	let opener = null;      /* 打开弹窗前获得焦点的元素，关闭后归还焦点 */
@@ -199,6 +205,16 @@
 
 	/* ── 4. 事件委托 ───────────────────────────────────────────── */
 
+	/* 把拼接好的邮箱填进弹窗：显示地址、复制按钮、mailto 链接 */
+	function fillMail() {
+		const addr = byId('mailAddr');
+		if (addr) { addr.textContent = MAIL_ADDR; }
+		const copyBtn = byId('mailCopy');
+		if (copyBtn) { copyBtn.dataset.copy = MAIL_ADDR; }
+		const link = byId('mailLink');
+		if (link) { link.setAttribute('href', 'mailto:' + MAIL_ADDR); }
+	}
+
 	/* 从事件目标向上找第一个带指定 data 属性的元素 */
 	function closestWithAttr(node, attr) {
 		let el = node;
@@ -242,6 +258,7 @@
 	}
 
 	function init() {
+		fillMail();
 		watchPageReady();
 		on(document, 'click', respondToClick);
 		on(document, 'keydown', onKeyDown);
