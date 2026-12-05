@@ -340,11 +340,9 @@ a:hover { border-color: transparent; }
 			box-shadow: 0 6px 20px -10px rgba(16, 52, 74, 0.55);
 		}
 
-		/* button 复位成与 a 一致的外观 */
+		/* button 复位：去掉默认外观，其余样式与 a 共用上面那组 */
 		#header nav button {
 			appearance: none;
-			background: none;
-			font: inherit;
 			color: inherit;
 			padding: 0;
 		}
