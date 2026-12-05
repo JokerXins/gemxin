@@ -1,0 +1,40 @@
+# 只发静态文件，开发用的东西不发
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Stage only public files
+        run: |
+          mkdir -p dist
+          cp index.html favicon.ico robots.txt sitemap.xml CNAME dist/ 2>/dev/null || true
+          cp -r image dist/ 2>/dev/null || true
+          mkdir -p dist/assets
+          cp -r assets/css assets/js assets/webfonts assets/fonts dist/assets/ 2>/dev/null || true
+          rm -rf dist/assets/sass
+          ls -R dist
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
