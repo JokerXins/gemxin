@@ -172,6 +172,9 @@ a:hover { border-color: transparent; }
 	fill: currentColor;
 }
 
+/* 信封是实心矩形，视觉分量比气泡和眼睛大，单独收一档 */
+.icon svg.mail { height: 1.0em; }
+
 /* Preload 防闪烁：JS 就绪后移除 body.is-preload（见 assets/js/main.js），
    元素随即按各自动画出现；无 JS 时由 noscript.css 强制显示。 */
 .is-preload #header,
