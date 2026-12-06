@@ -15,7 +15,6 @@
 			timeOutUrl: '',
 			disableMenu: false,
 			clearIntervalWhenDevOpenTrigger: false,
-			/* 只提示、不破坏页面：默认回调会 window.close() 并跳转 404 */
 			ondevtoolopen: function (type) {
 				console.warn(`检测到开发者工具已打开 (type=${type})。`);
 			}
