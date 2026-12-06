@@ -31,6 +31,15 @@ jobs:
           cp -r assets/css assets/js assets/webfonts assets/fonts dist/assets/ 2>/dev/null || true
           rm -rf dist/assets/sass
           ls -R dist
+      # 上线前把 dist 里的文件压一遍：仓库源码保持好读，别人看到的却是压缩版。
+      # JS 用 evaluate=false，免得压缩时把 main.js 里拆开写的邮箱地址又拼回完整字面量。
+      - name: Minify staged files
+        run: |
+          npx --yes html-minifier-terser --collapse-whitespace --remove-comments --minify-js --minify-css --remove-optional-tags --remove-redundant-attributes dist/index.html -o dist/index.html
+          npx --yes html-minifier-terser --collapse-whitespace --remove-comments --minify-js --minify-css --remove-optional-tags --remove-redundant-attributes dist/404.html -o dist/404.html
+          npx --yes clean-css-cli -o dist/assets/css/main.css dist/assets/css/main.css
+          npx --yes terser dist/assets/js/main.js --compress evaluate=false --mangle --output dist/assets/js/main.js
+          ls -l dist/index.html dist/404.html dist/assets/css/main.css dist/assets/js/main.js
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
