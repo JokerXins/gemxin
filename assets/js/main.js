@@ -6,7 +6,7 @@
 	  2. 弹窗：打开 / 关闭 / 遮罩关闭 / Esc 关闭 / Tab 焦点锁定 / 焦点归还
 	  3. 复制：Clipboard API 优先，失败降级 execCommand
 	  4. 移动端：阻止整页回弹，放行弹窗内滚动
-	  5. 邮箱：地址由 JS 拼接填进弹窗，不写在 HTML 源码里，防简单爬虫直接扫到
+	  5. 邮箱：弹窗里的地址由 JS 填
 
 	约定：弹窗用 hidden 属性 + .is-open 类双重控制可见性（见 main.css）；
 	      所有事件走委托，不依赖具体节点顺序。
@@ -23,7 +23,7 @@
 	const COPY_FAIL_MS = 3200;
 	const SCROLL_LOCKED = 'hidden';
 
-	/* 邮箱地址：用户名和域名分开写，运行时再拼，源码里不出现完整地址 */
+	/* 邮箱地址 */
 	const MAIL_USER = 'hi';
 	const MAIL_DOMAIN = 'gemxin.com';
 	const MAIL_ADDR = MAIL_USER + '@' + MAIL_DOMAIN;
